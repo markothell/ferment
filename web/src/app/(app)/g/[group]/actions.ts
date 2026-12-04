@@ -110,6 +110,7 @@ export async function joinLinkMake(_prev: ActionState, form: FormData): Promise<
   const failed = await attempt(() => makeJoinLink(db, { gatheringId: gathering.id, userId: me.id }));
   if (failed) return failed;
   revalidatePath(`/g/${gathering.slug}/settings`);
+  revalidatePath(`/g/${gathering.slug}/invite`);
   return { ok: "The link is ready to share." };
 }
 
@@ -120,6 +121,7 @@ export async function joinLinkOpen(_prev: ActionState, form: FormData): Promise<
   const failed = await attempt(() => setJoinLinkOpen(db, { gatheringId: gathering.id, userId: me.id, open }));
   if (failed) return failed;
   revalidatePath(`/g/${gathering.slug}/settings`);
+  revalidatePath(`/g/${gathering.slug}/invite`);
   return { ok: open ? "The link is open again." : "The link is paused. Nobody comes in by it until you open it again." };
 }
 
